@@ -71,7 +71,11 @@ export function TicketPricingForm() {
       }
 
       const data = await response.json();
-      setResult(data);
+      setResult({
+        ...data,
+        priceIncrease: Number(data.priceIncrease),
+        finalPrice: Number(data.finalPrice),
+      });
     } catch (error) {
       console.error("Failed to calculate ticket price:", error);
       toast({
